@@ -46,7 +46,12 @@ $ sudo yum install docker
 $ sudo service docker start
 $ sudo chkconfig docker on
 ```
+### 映像檔
 列出映像檔：`$ sudo docker images`<br>
-運行：`$ sudo docker run`<br>
+取得：`$ sudo docker pull`<br>
 儲存：`$sudo docker save`<br>
-刪除：`docker rmi`和`docker rm`，前者刪除映像檔後者刪除容器<br>
+載入：`$ sudo docker load`<br>
+刪除：`$ sudo docker rmi`和`$ sudo docker rm`，前者刪除映像檔後者刪除容器<br>
+### 容器
+啟動：`$ sudo docker run -it`，-t 選項讓Docker分配一個虛擬終端（pseudo-tty）並綁定到容器的標準輸入上， -i 則讓容器的標準輸入保持打開<br>
+終止：`$ sudo docker stop`，如果要查看終止的容器可用`$ sudo docker ps -a`
