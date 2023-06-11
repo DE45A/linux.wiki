@@ -82,6 +82,7 @@ $ yum install zabbix-web-mysql-scl zabbix-apache-conf-scl -y
 $ mysql_secure_installation 
 登入資料庫
 ```
+```
 $ mysql -u root -p
 $ create database zabbix_db character set utf8 collate utf8_bin;
 $ create user zabbix@localhost identified by 'MIKU';
@@ -92,4 +93,20 @@ $ quit;
 ```
 $ systemctl restart zabbix-server zabbix-agent httpd rh-php72-php-fpm
 $ systemctl enable zabbix-server zabbix-agent httpd rh-php72-php-fpm
+```
+前往`http://ip/zabbix`
+## chattr
+`chattr +i`：文件不可修改<br>
+`chattr -i`：移除文件不可修改<br>
+`chattr +a`：文件只能追加文字<br>
+`chattr +s`：當文件被刪除時，相應的數據將被覆蓋並清除<br>
+## ACL(Access Control List)
+[參考資料](https://ithelp.ithome.com.tw/articles/10221185)<br>
+查看
+```
+dmesg | grep -i acl
+```
+修改權限
+```
+setfacl -m u:miku:rx test
 ```
