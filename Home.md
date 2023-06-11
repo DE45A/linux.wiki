@@ -46,14 +46,7 @@ $ sudo yum install docker
 $ sudo service docker start
 $ sudo chkconfig docker on
 ```
-列出映像檔
-```
-$ sudo docker images
-```
-運行
-```
-$ sudo docker run centos:centos7.9.2009
-```
-儲存
-```
-```
+列出映像檔：`$ sudo docker images`<br>
+運行：`$ sudo docker run`<br>
+儲存：`$sudo docker save`<br>
+刪除：`docker rmi`和`docker rm`，前者刪除映像檔後者刪除容器<br>
