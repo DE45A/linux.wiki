@@ -11,6 +11,28 @@ config設定和windows差不多
 使用擴充功能加入，需申請api key
 
 ## Line+openai
-[參考資料](https://mrmad.com.tw/chatgpt-line-robot-creation-teaching)
-[原始專案](https://github.com/memochou1993/gpt-ai-assistant)
+[參考資料](https://mrmad.com.tw/chatgpt-line-robot-creation-teaching)<br>
+[原始專案](https://github.com/memochou1993/gpt-ai-assistant)<br>
 到Vercel import專案，同樣需申請api key
+
+## 自動產生字幕
+[原始專案](https://github.com/tomchang25/whisper-auto-transcribe)<br>
+需pytohn3和git
+```
+git clone https://github.com/tomchang25/whisper-auto-transcribe.git
+cd whisper-auto-transcribe
+```
+到`http://127.0.0.1:7860`看是否有執行成功
+
+## DNS(Domain Name System)
+訪問DNS
+```
+nslookup lcitp.nqu.idv.tw 168.95.192.1
+```
+![image](https://github.com/DE45A/linux/assets/79677939/6d874e6b-63df-4f01-bbfc-93f32b599c2d)
+
+常用的DNS ip
+```
+168.95.192.1 中華電信
+8.8.8.8 google
+```
