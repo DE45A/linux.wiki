@@ -36,3 +36,24 @@ nslookup lcitp.nqu.idv.tw 168.95.192.1
 168.95.192.1 中華電信
 8.8.8.8 google
 ```
+`dig`：用於域名解析和查詢DNS相關的信息。它可以向DNS服務器發送各種類型的DNS查詢，並獲取與域名相關的詳細信息<br>
+`host`：可用於獲取域名的IP地址和反向解析<br>
+
+## docker
+安裝
+```
+$ sudo yum install docker
+$ sudo service docker start
+$ sudo chkconfig docker on
+```
+列出映像檔
+```
+$ sudo docker images
+```
+運行
+```
+$ sudo docker run centos:centos7.9.2009
+```
+儲存
+```
+```
