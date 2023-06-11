@@ -55,3 +55,41 @@ $ sudo chkconfig docker on
 ### 容器
 啟動：`$ sudo docker run -it`，-t 選項讓Docker分配一個虛擬終端（pseudo-tty）並綁定到容器的標準輸入上， -i 則讓容器的標準輸入保持打開<br>
 終止：`$ sudo docker stop`，如果要查看終止的容器可用`$ sudo docker ps -a`
+## JumpServer
+[原始專案](https://github.com/wojiushixiaobai/Dockerfile)<br>
+安裝
+```
+git clone --depth=1 https://github.com/wojiushixiaobai/Dockerfile.git
+cd Dockerfile
+cp config_example.conf .env
+docker-compose -f docker-compose-network.yml -f docker-compose-redis.yml -f docker-compose-mariadb.yml -f docker-compose-init-db.yml up -d
+docker exec -i jms_core bash -c './jms upgrade_db'
+docker-compose -f docker-compose-network.yml -f docker-compose-redis.yml -f docker-compose-mariadb.yml -f docker-compose.yml up -d
+```
+帳號密碼預設都是admin<br>
+關閉伺服器：`docker-compose down
+## Zabbix
+[參考資料](https://cloud.tencent.com/developer/article/1943154)
+安裝
+```
+$ rpm -Uvh https://repo.zabbix.com/zabbix/5.0/rhel/7/x86_64/zabbix-release-5.0-1.el7.noarch.rpm
+$ yum install zabbix-server-mysql zabbix-agent -y
+$ yum install centos-release-scl -y
+$ yum install zabbix-web-mysql-scl zabbix-apache-conf-scl -y
+```
+修改vi /etc/yum.repos.d/zabbix.repo 把[zabbix-frontend]下的 enabled 改為 1<br>
+```
+$ mysql_secure_installation 
+登入資料庫
+```
+$ mysql -u root -p
+$ create database zabbix_db character set utf8 collate utf8_bin;
+$ create user zabbix@localhost identified by 'MIKU';
+$ grant all privileges on zabbix_db.* to zabbix@localhost;
+$ quit;
+```
+重啟
+```
+$ systemctl restart zabbix-server zabbix-agent httpd rh-php72-php-fpm
+$ systemctl enable zabbix-server zabbix-agent httpd rh-php72-php-fpm
+```
